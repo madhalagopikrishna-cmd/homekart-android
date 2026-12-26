@@ -24,11 +24,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build HOMEKART APK
-        run: gradle assembleDebug
+      - name: Restore permanent HOMEKART signing key
+        env:
+          HOMEKART_KEYSTORE_BASE64: ${{ secrets.HOMEKART_KEYSTORE_BASE64 }}
+        run: |
+          echo "$HOMEKART_KEYSTORE_BASE64" | base64 --decode > app/homekart-release.jks
+      - name: Build signed HOMEKART APK
+        env:
+          HOMEKART_KEYSTORE_PASSWORD: ${{ secrets.HOMEKART_KEYSTORE_PASSWORD }}
+          HOMEKART_KEY_ALIAS: ${{ secrets.HOMEKART_KEY_ALIAS }}
+        run: gradle assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: HOMEKART-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
