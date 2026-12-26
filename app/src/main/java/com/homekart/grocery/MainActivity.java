@@ -36,26 +36,24 @@ public class MainActivity extends Activity {
             settings.setSupportMultipleWindows(false);
             settings.setDatabaseEnabled(true);
 
-            // Match Chrome's Desktop site behavior because the mobile layout
-            // currently displays only a subset of the HomeKart catalogue.
+            // Use the normal mobile viewport so text, icons and controls
+            // follow the responsive HomeKart phone layout.
             settings.setUseWideViewPort(true);
-            settings.setLoadWithOverviewMode(true);
-            settings.setUserAgentString(
-                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +
-                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+            settings.setLoadWithOverviewMode(false);
+            settings.setTextZoom(100);
+            webView.setInitialScale(100);
 
             webView.setWebChromeClient(new WebChromeClient());
             webView.setWebViewClient(new WebViewClient() {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
-                    // Force a desktop-sized CSS viewport so the complete
-                    // catalogue is rendered inside the Android WebView.
+                    // Keep the CSS viewport aligned with the phone width.
                     view.evaluateJavascript(
                             "(function(){var m=document.querySelector('meta[name=viewport]');" +
                             "if(!m){m=document.createElement('meta');m.name='viewport';" +
                             "document.head.appendChild(m);}" +
-                            "m.setAttribute('content','width=1024, initial-scale=1');})();",
+                            "m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');})();",
                             null);
                 }
 
