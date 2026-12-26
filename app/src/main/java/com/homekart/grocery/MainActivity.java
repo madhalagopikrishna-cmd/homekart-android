@@ -36,6 +36,14 @@ public class MainActivity extends Activity {
             settings.setSupportMultipleWindows(false);
             settings.setDatabaseEnabled(true);
 
+            // Match Chrome's Desktop site behavior because the mobile layout
+            // currently displays only a subset of the HomeKart catalogue.
+            settings.setUseWideViewPort(true);
+            settings.setLoadWithOverviewMode(true);
+            settings.setUserAgentString(
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+
             webView.setWebChromeClient(new WebChromeClient());
             webView.setWebViewClient(new WebViewClient() {
                 @Override
