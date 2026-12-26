@@ -47,6 +47,19 @@ public class MainActivity extends Activity {
             webView.setWebChromeClient(new WebChromeClient());
             webView.setWebViewClient(new WebViewClient() {
                 @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    // Force a desktop-sized CSS viewport so the complete
+                    // catalogue is rendered inside the Android WebView.
+                    view.evaluateJavascript(
+                            "(function(){var m=document.querySelector('meta[name=viewport]');" +
+                            "if(!m){m=document.createElement('meta');m.name='viewport';" +
+                            "document.head.appendChild(m);}" +
+                            "m.setAttribute('content','width=1024, initial-scale=1');})();",
+                            null);
+                }
+
+                @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                     return handleUrl(request.getUrl());
                 }
