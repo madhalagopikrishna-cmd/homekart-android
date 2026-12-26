@@ -7,13 +7,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        // Separate package so customers can install the new signed app
-        // without uninstalling the user's existing app signed with another key.
-        applicationId 'com.homekart.grocery.customer'
+        applicationId 'com.homekart.grocery.customer2'
         minSdk 23
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        versionCode 1
+        versionName '1.0'
     }
 
     signingConfigs {
